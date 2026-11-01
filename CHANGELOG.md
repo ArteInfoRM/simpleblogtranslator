@@ -7,6 +7,14 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.1.7] - 2026-11-01
+
+### Added
+
+- Added GPT-6.1 Terra (`gpt-6.1-terra`) to the curated OpenAI model selector.
+
+---
+
 ## [1.1.6] - 2026-10-09
 
 ### Added

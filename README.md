@@ -7,7 +7,7 @@ PrestaShop module that translates **PrestaHome SimpleBlog** articles using the *
 ## Features
 
 - Translate article title, meta title, meta description, excerpt and full content
-- Supports curated **OpenAI** (GPT-6 and GPT-5.6) and **Anthropic** (Claude Haiku, Sonnet, Opus, and Fable) models
+- Supports curated **OpenAI** (GPT-6 and GPT-6.1) and **Anthropic** (Claude Haiku, Sonnet, Opus, and Fable) models
 - AI-powered **SEO meta regeneration** (meta title + meta description) for any language
 - Bulk translation queue with real-time progress log and stop button
 - Provider/model switcher with live compatibility filter in the back office
@@ -73,7 +73,7 @@ The queue runs sequentially. Progress, per-article status and any errors are sho
 ## Supported models
 
 ### OpenAI
-`gpt-6-luna` · `gpt-6.1-sol` · `gpt-6-astra`
+`gpt-6-luna` · `gpt-6.1-terra` · `gpt-6.1-sol` · `gpt-6-astra`
 
 ### Anthropic
 `claude-haiku-5-5` · `claude-sonnet-5-5` · `claude-opus-5-5` · `claude-fable-5-1`

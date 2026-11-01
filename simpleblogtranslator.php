@@ -5,7 +5,7 @@
  * @author    Tecnoacquisti.com
  * @copyright 2026 Tecnoacquisti.com
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
- * @version   1.1.6
+ * @version   1.1.7
  */
 if (!defined('_PS_VERSION_')) {
     exit;
@@ -21,7 +21,7 @@ class SimpleBlogTranslator extends Module
     {
         $this->name = 'simpleblogtranslator';
         $this->tab = 'administration';
-        $this->version = '1.1.6';
+        $this->version = '1.1.7';
         $this->author = 'Tecnoacquisti.com';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -406,6 +406,7 @@ class SimpleBlogTranslator extends Module
         $models = [
             'openai' => [
                 'gpt-6-luna' => 'GPT-6 Luna',
+                'gpt-6.1-terra' => 'GPT-6.1 Terra',
                 'gpt-6.1-sol' => 'GPT-6.1 Sol',
                 'gpt-6-astra' => 'GPT-6 Astra',
             ],
