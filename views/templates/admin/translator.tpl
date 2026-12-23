@@ -103,11 +103,15 @@
                                 <input type="checkbox" id="sbt-translate-content"
                                        name="translate_content" value="1"
                                        {if $sbt_translate_content}checked="checked"{/if}>
-                                <strong>{l s='Translate full Content' mod='simpleblogtranslator'}</strong>
+                                <strong>{l s='Translate HTML content' mod='simpleblogtranslator'}</strong>
+                            </label>
+                            <label class="sbt-checkbox-label" id="sbt-opt-elementor-wrap">
+                                <input type="checkbox" id="sbt-translate-elementor" name="translate_elementor" value="1">
+                                <strong>{l s='Translate Elementor content' mod='simpleblogtranslator'}</strong>
                             </label>
                             <p class="help-block sbt-warning-note" id="sbt-opt-content-note">
                                 <i class="icon-exclamation-triangle text-warning"></i>
-                                {l s='Enable ONLY if the article body was NOT built with Elementor.' mod='simpleblogtranslator'}
+                                {l s='Translating Elementor replaces the target body with the source layout and translated widget text. Unsupported widgets are copied unchanged.' mod='simpleblogtranslator'}
                             </p>
 
                             <hr class="sbt-opt-divider">
@@ -357,7 +361,7 @@
 
                     <td class="sbt-col-elementor text-center">
                         {if $post.content_is_json}
-                            <span class="label sbt-label-elementor" title="{l s='Content built with Elementor (JSON) – will not be translated' mod='simpleblogtranslator'}">
+                            <span class="label sbt-label-elementor" title="{l s='Use the Elementor option to translate supported widget text.' mod='simpleblogtranslator'}">
                                 Elementor
                             </span>
                         {elseif $post.has_source_lang}

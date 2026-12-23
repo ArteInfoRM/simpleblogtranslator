@@ -23,21 +23,16 @@ $(document).ready(function () {
     }
     initLangBadges();
 
-    /* -- Regen meta toggle: disable translate-content when regen is on ---- */
+    // SEO regeneration never changes either kind of article body.
     $('#sbt-regen-meta').on('change', function () {
         var regenOn = $(this).is(':checked');
-        $('#sbt-translate-content').prop('disabled', regenOn);
-        $('#sbt-opt-content-wrap').toggleClass('sbt-disabled-opt', regenOn);
-        $('#sbt-opt-content-note').toggleClass('sbt-disabled-opt', regenOn);
+        var bodies = $('#sbt-translate-content, #sbt-translate-elementor');
+        bodies.prop('disabled', regenOn);
+        $('#sbt-opt-content-wrap, #sbt-opt-elementor-wrap, #sbt-opt-content-note').toggleClass('sbt-disabled-opt', regenOn);
         if (regenOn) {
-            $('#sbt-translate-content').prop('checked', false);
+            bodies.prop('checked', false);
         }
-    });
-    // Init state on page load
-    if ($('#sbt-regen-meta').is(':checked')) {
-        $('#sbt-translate-content').prop('disabled', true);
-        $('#sbt-opt-content-wrap, #sbt-opt-content-note').addClass('sbt-disabled-opt');
-    }
+    }).trigger('change');
 
     /* -- Action-bar counter update ----------------------------------------- */
     function refreshActionBar() {
@@ -128,6 +123,7 @@ $(document).ready(function () {
         $('.sbt-post-check:checked').each(function () {
             selectedIds.push($(this).val());
         });
+        var translateElementor = $('#sbt-translate-elementor').is(':checked') ? 1 : 0;
         var translateContent = $('#sbt-translate-content').is(':checked') ? 1 : 0;
         var regenMeta = $('#sbt-regen-meta').is(':checked') ? 1 : 0;
 
@@ -171,6 +167,7 @@ $(document).ready(function () {
                         postId: selectedIds[i],
                         targetLangId: targetLangs[j],
                         regenMeta: 0,
+                        translateElementor: translateElementor,
                         translateContent: translateContent
                     });
                 }
@@ -230,6 +227,7 @@ $(document).ready(function () {
                     source_lang_id: SBT.sourceLangId,
                     target_lang_id: item.targetLangId,
                     translate_content: item.translateContent,
+                    translate_elementor: item.translateElementor || 0,
                     regen_meta: item.regenMeta
                 },
                 success: function (resp) {

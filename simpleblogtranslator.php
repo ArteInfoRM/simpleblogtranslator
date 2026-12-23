@@ -5,7 +5,8 @@
  * @author    Tecnoacquisti.com
  * @copyright 2026 Tecnoacquisti.com
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
- * @version   1.1.7
+ *
+ * @version   1.1.8
  */
 if (!defined('_PS_VERSION_')) {
     exit;
@@ -13,15 +14,15 @@ if (!defined('_PS_VERSION_')) {
 
 class SimpleBlogTranslator extends Module
 {
-    const CFG = 'SIMPLEBLOGTRANSLATOR_';
-    const DEFAULT_OPENAI_MODEL = 'gpt-6-luna';
-    const DEFAULT_ANTHROPIC_MODEL = 'claude-haiku-5-5';
+    public const CFG = 'SIMPLEBLOGTRANSLATOR_';
+    public const DEFAULT_OPENAI_MODEL = 'gpt-6-luna';
+    public const DEFAULT_ANTHROPIC_MODEL = 'claude-haiku-5-5';
 
     public function __construct()
     {
         $this->name = 'simpleblogtranslator';
         $this->tab = 'administration';
-        $this->version = '1.1.7';
+        $this->version = '1.1.8';
         $this->author = 'Tecnoacquisti.com';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -34,7 +35,7 @@ class SimpleBlogTranslator extends Module
     }
 
     /* ------------------------------------------------------------------ */
-    /* Install / Uninstall                                                  */
+    /* Install / Uninstall */
     /* ------------------------------------------------------------------ */
 
     public function install()
@@ -148,7 +149,7 @@ class SimpleBlogTranslator extends Module
     }
 
     /* ------------------------------------------------------------------ */
-    /* Module configuration page                                            */
+    /* Module configuration page */
     /* ------------------------------------------------------------------ */
 
     /**
@@ -378,8 +379,8 @@ class SimpleBlogTranslator extends Module
     /**
      * Check that a model belongs to the selected provider.
      *
-     * @param string $model Model identifier submitted by the merchant
-     * @param string $provider Selected AI provider
+     * @param mixed $model Model identifier submitted by the merchant
+     * @param mixed $provider Selected AI provider
      *
      * @return bool
      */
@@ -407,18 +408,23 @@ class SimpleBlogTranslator extends Module
             'openai' => [
                 'gpt-6-luna' => 'GPT-6 Luna',
                 'gpt-6.1-terra' => 'GPT-6.1 Terra',
-                'gpt-6.1-sol' => 'GPT-6.1 Sol',
-                'gpt-6-astra' => 'GPT-6 Astra',
+                'gpt-6.2-sol' => 'GPT-6.2 Sol',
+                'gpt-6.3-astra' => 'GPT-6.3 Astra',
             ],
             'anthropic' => [
                 'claude-haiku-5-5' => 'Claude Haiku 5.5',
-                'claude-sonnet-5-5' => 'Claude Sonnet 5.5',
-                'claude-opus-5-5' => 'Claude Opus 5.5',
-                'claude-fable-5-1' => 'Claude Fable 5.1',
+                'claude-sonnet-5-6' => 'Claude Sonnet 5.6',
+                'claude-opus-5-6' => 'Claude Opus 5.6',
+                'claude-fable-5-2' => 'Claude Fable 5.2',
             ],
         ];
 
         $legacyModels = [
+            'gpt-6.1-sol' => ['openai', 'GPT-6.1 Sol'],
+            'gpt-6-astra' => ['openai', 'GPT-6 Astra'],
+            'claude-sonnet-5-5' => ['anthropic', 'Claude Sonnet 5.5'],
+            'claude-opus-5-5' => ['anthropic', 'Claude Opus 5.5'],
+            'claude-fable-5-1' => ['anthropic', 'Claude Fable 5.1'],
             'gpt-6-sol' => ['openai', 'GPT-6 Sol'],
             'gpt-5.6-luna' => ['openai', 'GPT-5.6 Luna'],
             'gpt-5.6-sol' => ['openai', 'GPT-5.6 Sol'],

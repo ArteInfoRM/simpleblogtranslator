@@ -5,6 +5,15 @@
  * @copyright 2026 Tecnoacquisti.com
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  *}
+<div id="sbt-model-advice" aria-live="polite" hidden>
+    <p class="help-block">{l s='We recommend Claude Sonnet 5.6 for translations and SEO.' mod='simpleblogtranslator'}</p>
+    <div class="alert alert-warning" hidden>
+        <strong>{l s='Data retention' mod='simpleblogtranslator'}</strong>
+        {l s='Anthropic retains prompts and responses for this model for 30 days unless your organization qualifies for an exemption. Avoid sending personal, confidential or sensitive data.' mod='simpleblogtranslator'}
+        <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention" target="_blank" rel="noopener noreferrer">{l s='Anthropic data retention requirements' mod='simpleblogtranslator'}</a>
+    </div>
+    <span hidden>{l s='Recommended' mod='simpleblogtranslator'}</span>
+</div>
 <script>
 (function ($) {
 
@@ -19,6 +28,16 @@
         if (!$provider.length || !$model.length) { return; }
 
         // Snapshot all options once
+        var $advice = $('#sbt-model-advice').insertAfter($model);
+        var $sonnet = $model.find('option[value="claude-sonnet-5-6"]');
+        $sonnet.text($sonnet.text() + ' (' + $advice.children('span').text() + ')');
+        function refreshAdvice() {
+            var anthropic = $provider.val() === 'anthropic';
+            var retained = ['claude-opus-5-6', 'claude-fable-5-2', 'claude-fable-5-1', 'claude-fable-5'];
+            $advice.prop('hidden', !anthropic);
+            $advice.children('.alert').prop('hidden', !anthropic || retained.indexOf($model.val()) === -1);
+        }
+        $model.on('change', refreshAdvice);
         var $allOptions = $model.find('option').clone();
 
         function filterModels() {
@@ -44,6 +63,7 @@
                 $model.find('option:first').prop('selected', true);
             }
 
+            refreshAdvice();
         }
 
         filterModels();

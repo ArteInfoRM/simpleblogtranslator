@@ -7,6 +7,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.1.8] - 2026-12-23
+
+### Changed
+
+- Update the model picker to GPT-6.2 Sol, GPT-6.3 Astra, Claude Sonnet 5.6, Opus 5.6 and Fable 5.2. Preserve saved selections, recommend Sonnet 5.6 and show applicable Anthropic retention notices.
+- Add independent IQIT Elementor body translation with local layout reconstruction and validation before saving.
+
 ## [1.1.7] - 2026-11-01
 
 ### Added

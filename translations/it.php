@@ -101,3 +101,13 @@ $_MODULE['<{simpleblogtranslator}prestashop>adminsimpleblogtranslatorcontroller_
 $_MODULE['<{simpleblogtranslator}prestashop>adminsimpleblogtranslatorcontroller_4de5019978104029b30b399c529f478f'] = 'Seleziona almeno un articolo.';
 $_MODULE['<{simpleblogtranslator}prestashop>adminsimpleblogtranslatorcontroller_ba19a09a68a66f8ad972ef8a5fba6f0d'] = 'operazioni';
 $_MODULE['<{simpleblogtranslator}prestashop>adminsimpleblogtranslatorcontroller_dba5d91846ce1a5e63734dfcbcb481cb'] = 'articoli';
+$_MODULE['<{simpleblogtranslator}prestashop>configure_654866693fd91ce8e9764a218f569918'] = 'Consigliato';
+$_MODULE['<{simpleblogtranslator}prestashop>configure_f26f89cdb90313441ee7551d336fb72d'] = 'Per le traduzioni e la SEO consigliamo Claude Sonnet 5.6.';
+$_MODULE['<{simpleblogtranslator}prestashop>configure_b636d0c9991cfe3fee80ac092cce2cfe'] = 'Conservazione dei dati';
+$_MODULE['<{simpleblogtranslator}prestashop>configure_da2d04c979169d16bd3715924b3fa988'] = 'Per questo modello Anthropic conserva le richieste e le risposte per 30 giorni, salvo esenzioni applicabili alla tua organizzazione. Evita di inviare dati personali, riservati o sensibili.';
+$_MODULE['<{simpleblogtranslator}prestashop>configure_ad7664678d5a1b39a6e100502e7e33b8'] = 'Requisiti di conservazione dei dati di Anthropic';
+$_MODULE['<{simpleblogtranslator}prestashop>translator_cf55e5ea04a7fd95b670e20ae8b55028'] = 'Traduci il contenuto HTML';
+$_MODULE['<{simpleblogtranslator}prestashop>translator_832f5ff9099c24ecf8c9f51b145f5810'] = 'Traduci il contenuto Elementor';
+$_MODULE['<{simpleblogtranslator}prestashop>translator_88c0fe1201e1ef074d35b4ae123ac2ad'] = 'La traduzione Elementor sostituisce il corpo di destinazione con il layout originale e i testi tradotti. I widget non supportati vengono copiati senza modifiche.';
+$_MODULE['<{simpleblogtranslator}prestashop>translator_9f5e7592e92a35c8266821f6c74cbb3a'] = 'Usa l’opzione Elementor per tradurre i testi dei widget supportati.';
+$_MODULE['<{simpleblogtranslator}prestashop>adminsimpleblogtranslatorcontroller_6335245fddb2f2c1e608c10c8aa67446'] = 'Layout Elementor non supportato o traduzione incompleta. Nessuna modifica salvata.';

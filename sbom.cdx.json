@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:1ce05353-9d96-4b22-8498-f3354d0f4f76",
-  "version": 4,
+  "serialNumber": "urn:uuid:91083fc5-9619-47af-b1b5-09b5a1595763",
+  "version": 5,
   "metadata": {
-    "timestamp": "2026-11-01T15:40:23Z",
+    "timestamp": "2026-12-23T11:43:10Z",
     "tools": {
       "components": [
         {
@@ -17,12 +17,12 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:generic/arteinformatica/simpleblogtranslator@1.1.7",
+      "bom-ref": "pkg:generic/arteinformatica/simpleblogtranslator@1.1.8",
       "supplier": {
         "name": "Arte e Informatica di Loris Modena e C. s.a.s."
       },
       "name": "simpleblogtranslator",
-      "version": "1.1.7",
+      "version": "1.1.8",
       "description": "AI translation module for PrestaHome SimpleBlog articles.",
       "licenses": [
         {
@@ -31,7 +31,7 @@
           }
         }
       ],
-      "purl": "pkg:generic/arteinformatica/simpleblogtranslator@1.1.7"
+      "purl": "pkg:generic/arteinformatica/simpleblogtranslator@1.1.8"
     }
   },
   "components": [],
